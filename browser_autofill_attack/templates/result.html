@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Autofill Simulation Result</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem auto; max-width: 760px; line-height: 1.5; color: #222; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #222; color: #fff; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; }
+        .badge-exposed { background: #f8d7da; color: #842029; }
+        .badge-safe { background: #d1e7dd; color: #0f5132; }
+        .badge-visible { background: #cfe2ff; color: #084298; }
+        .tips { background: #f8f9fa; border-left: 4px solid #0d6efd; padding: 1rem 1.25rem; border-radius: 4px; }
+        .summary { padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-weight: 600; }
+        .summary-warn { background: #f8d7da; color: #842029; }
+        .summary-ok { background: #d1e7dd; color: #0f5132; }
+        a.btn { display: inline-block; margin-top: 1.25rem; padding: 0.6rem 1.2rem; background: #222; color: #fff; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Autofill Simulation Result</h1>
+
+    {% if exposed_count > 0 %}
+    <div class="summary summary-warn">
+        {{ exposed_count }} hidden field(s) were autofilled and sent to the server without being visible on screen!
+    </div>
+    {% else %}
+    <div class="summary summary-ok">
+        No hidden fields were filled — your browser blocked autofill or you typed the fields manually.
+    </div>
+    {% endif %}
+
+    <h2>1. Visible fields (what you intended to submit)</h2>
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value Received</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for label, value in visible_fields %}
+            <tr>
+                <td>{{ label }}</td>
+                <td>{{ value or "(empty)" }}</td>
+                <td><span class="badge badge-visible">VISIBLE</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>2. Hidden fields (what autofill may send silently)</h2>
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value Received</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for label, value in hidden_fields %}
+            <tr>
+                <td>{{ label }}</td>
+                <td>{{ value or "(not filled)" }}</td>
+                <td>
+                    {% if value %}
+                        <span class="badge badge-exposed">EXPOSED</span>
+                    {% else %}
+                        <span class="badge badge-safe">PROTECTED / EMPTY</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="tips">
+        <h3>How to protect yourself</h3>
+        <ul>
+            <li>Disable automatic address and payment autofill in your browser settings, or review what is filled before submitting.</li>
+            <li>Use a dedicated password manager that only fills credentials after an explicit click and checks the exact domain.</li>
+            <li>Keep your browser updated — modern browsers actively restrict autofill on visually hidden inputs.</li>
+            <li>For developers: always escape user input (like Jinja2 auto-escaping in Flask) and use CSP to prevent XSS that could abuse autofill.</li>
+        </ul>
+    </div>
+
+    <a class="btn" href="{{ url_for('logout') }}">Try Again &amp; Clear Session</a>
+</body>
+</html>
