@@ -1,0 +1,1 @@
+print("Hello! Benign test file.")
