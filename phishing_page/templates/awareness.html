@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Awareness — Simulation Result</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem auto; max-width: 760px; line-height: 1.5; color: #222; }
+        .alert { background: #f8d7da; border: 1px solid #f5c2c7; color: #842029; padding: 1rem 1.25rem; border-radius: 6px; margin-bottom: 1.5rem; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #222; color: #fff; }
+        .tips { background: #f8f9fa; border-left: 4px solid #0d6efd; padding: 1rem 1.25rem; border-radius: 4px; }
+        .actions { margin-top: 1.5rem; display: flex; gap: 0.75rem; }
+        a.btn { display: inline-block; padding: 0.6rem 1.2rem; background: #222; color: #fff; text-decoration: none; border-radius: 4px; }
+        a.btn-secondary { background: #0d6efd; }
+    </style>
+</head>
+<body>
+    <div class="alert">
+        <strong>This was a simulated phishing test!</strong><br>
+        In a real attack, the information you entered would have been sent directly to an attacker.
+        Your event was recorded in the local log (with the password masked).
+    </div>
+
+    <h1>What Was Captured</h1>
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value Logged</th></tr>
+        </thead>
+        <tbody>
+            {% for label, value in visible_fields %}
+            <tr>
+                <td>{{ label }}</td>
+                <td>{{ value or "(empty)" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="tips">
+        <h2>Red Flags You Should Watch For</h2>
+        <ul>
+            <li><strong>False urgency:</strong> Scary headlines like <em>"Update your password, it's been leaked"</em> are designed to make you act without thinking.</li>
+            <li><strong>Suspicious URL / No HTTPS:</strong> Always check the address bar (here it was <code>127.0.0.1</code> over plain HTTP, not a real official domain).</li>
+            <li><strong>Unexpected password reset:</strong> Never change a password from a link in an email or popup — navigate to the official site yourself.</li>
+            <li><strong>Use MFA &amp; a password manager:</strong> A password manager refuses to autofill on lookalike domains, and MFA protects your account even if a password is leaked.</li>
+        </ul>
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="{{ url_for('reset') }}">Try Again</a>
+        <a class="btn btn-secondary" href="{{ url_for('logs') }}">View Local Logs Dashboard</a>
+    </div>
+</body>
+</html>

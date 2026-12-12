@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phishing Simulation — Local Logs</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem auto; max-width: 1100px; line-height: 1.5; color: #222; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; font-size: 0.92rem; table-layout: fixed; }
+        th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; vertical-align: top; }
+        th { background: #222; color: #fff; white-space: nowrap; }
+        td { overflow-wrap: break-word; }
+        td.nowrap { white-space: nowrap; }
+        tr:nth-child(even) { background: #f8f9fa; }
+        .empty { background: #e9ecef; padding: 1rem; border-radius: 6px; }
+        a.btn { display: inline-block; padding: 0.6rem 1.2rem; background: #222; color: #fff; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Simulation Logs Dashboard</h1>
+    <p>Total recorded submissions: <strong>{{ entries|length }}</strong> (read from <code>events.log</code>)</p>
+
+    {% if entries %}
+    <table>
+        <colgroup>
+            <col style="width: 15%;">
+            <col style="width: 12%;">
+            <col style="width: 14%;">
+            <col style="width: 19%;">
+            <col style="width: 16%;">
+            <col style="width: 24%;">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Local IP</th>
+                <th>Username</th>
+                <th>E-mail</th>
+                <th>Password (Masked)</th>
+                <th>Browser</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in entries %}
+            <tr>
+                <td class="nowrap">{{ entry.get("timestamp", "-") }}</td>
+                <td class="nowrap">{{ entry.get("ip_local", "-") }}</td>
+                <td>{{ entry.get("username", "-") }}</td>
+                <td>{{ entry.get("email", "-") }}</td>
+                <td>{{ entry.get("password_masked", "") }} ({{ entry.get("password_length", 0) }} chars)</td>
+                <td>{{ entry.get("browser", "-") }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">
+        No events logged yet. Submit the simulated form first to see entries appear here.
+    </div>
+    {% endif %}
+
+    <a class="btn" href="{{ url_for('reset') }}">Back to Login Demo</a>
+</body>
+</html>
