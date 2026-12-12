@@ -1,16 +1,64 @@
+# === Python & Virtual Environments ===
 .venv/
 venv/
-.env
 env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
+# === Secrets & Credentials (IPinfo, SMTP/Task 14, Medium/Task 13) ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets.json
+credentials.json
+
+# === IDE & macOS ===
 .vscode/
+.idea/
+.DS_Store
+._*
 
-port_scanner/report.csv
-port_scanner/report.html
-
-__pycache__
-
-.log
-.logs
+# === Logs & Packet Captures (Tasks 4, 6, 8, 10, 14) ===
 *.log
 *.logs
+logs/
+*.pcap
+*.pcapng
+*.cap
+
+# === Local Databases (Task 11 Flask Dashboard) ===
+*.db
+*.sqlite
+*.sqlite3
+
+# === PyInstaller & Binder Outputs (Task 7) ===
+build/
+dist/
+*.spec
+*.exe
+binder_image/output.jpg
+binder_image/payload.zip
+binder_image/extracted/
+
+# === Generated Reports & Temporary Outputs (Tasks 3, 8, 9, 13) ===
+port_scanner/report.csv
+port_scanner/report.html
+reports/
+output/
+*.tmp
+*.bak
+
+# === Static Site / Hosting Artifacts (Tasks 12, 15) ===
+node_modules/
+.netlify/
+_site/
