@@ -7,3 +7,5 @@ env/
 
 port_scanner/report.csv
 port_scanner/report.html
+
+__pycache__
