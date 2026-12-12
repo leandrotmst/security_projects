@@ -9,3 +9,8 @@ port_scanner/report.csv
 port_scanner/report.html
 
 __pycache__
+
+.log
+.logs
+*.log
+*.logs
