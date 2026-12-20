@@ -29,7 +29,7 @@ credentials.json
 ._*
 
 # === Logs & Packet Captures (Tasks 4, 6, 8, 10, 14) ===
-*.log
+# *.log
 *.logs
 logs/
 *.pcap
