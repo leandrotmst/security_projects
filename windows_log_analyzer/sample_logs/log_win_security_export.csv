@@ -1,0 +1,14 @@
+Timestamp,EventID,Level,User,SourceIP,Message
+2025-01-24 08:55:10,4624,INFO,alice,192.168.1.10,An account was successfully logged on
+2025-01-24 09:12:40,4624,INFO,carlos,192.168.1.14,An account was successfully logged on
+2025-01-24 10:05:01,4625,WARNING,alice,10.0.0.77,An account failed to log on
+2025-01-24 10:05:04,4625,WARNING,bob,10.0.0.77,An account failed to log on
+2025-01-24 10:05:07,4625,WARNING,carlos,10.0.0.77,An account failed to log on
+2025-01-24 10:05:10,4625,WARNING,diana,10.0.0.77,An account failed to log on
+2025-01-24 10:05:13,4625,WARNING,leandro,10.0.0.77,An account failed to log on
+2025-01-24 10:05:16,4625,WARNING,admin,10.0.0.77,An account failed to log on
+2025-01-24 10:06:02,4624,INFO,diana,10.0.0.77,An account was successfully logged on
+2025-01-24 10:06:04,4672,WARNING,diana,10.0.0.77,Special privileges assigned to new logon
+2025-01-24 10:07:15,1102,CRITICAL,diana,10.0.0.77,The audit log was cleared
+2025-01-24 15:30:22,4624,INFO,bob,192.168.1.11,An account was successfully logged on
+2025-01-24 17:45:00,4624,INFO,svc_backup,10.0.0.5,An account was successfully logged on

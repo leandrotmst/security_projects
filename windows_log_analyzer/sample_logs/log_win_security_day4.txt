@@ -1,0 +1,10 @@
+[2025-01-23 02:14:05] [WARNING] EventID: 4625 | User: admin | IP: 198.51.100.88 | Msg: An account failed to log on
+[2025-01-23 02:14:09] [WARNING] EventID: 4625 | User: admin | IP: 198.51.100.88 | Msg: An account failed to log on
+[2025-01-23 02:14:13] [WARNING] EventID: 4625 | User: admin | IP: 198.51.100.88 | Msg: An account failed to log on
+[2025-01-23 02:14:17] [WARNING] EventID: 4625 | User: admin | IP: 198.51.100.88 | Msg: An account failed to log on
+[2025-01-23 02:14:21] [WARNING] EventID: 4625 | User: admin | IP: 198.51.100.88 | Msg: An account failed to log on
+[2025-01-23 02:14:22] [CRITICAL] EventID: 4740 | User: admin | IP: 198.51.100.88 | Msg: A user account was locked out
+[2025-01-23 08:40:11] [INFO] EventID: 4624 | User: alice | IP: 192.168.1.10 | Msg: An account was successfully logged on
+[2025-01-23 09:02:45] [INFO] EventID: 4624 | User: leandro | IP: 192.168.1.12 | Msg: An account was successfully logged on
+[2025-01-23 11:20:03] [WARNING] EventID: 4672 | User: leandro | IP: 192.168.1.12 | Msg: Special privileges assigned to new logon
+[2025-01-23 14:05:19] [INFO] EventID: 4624 | User: bob | IP: 192.168.1.11 | Msg: An account was successfully logged on
