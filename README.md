@@ -89,17 +89,3 @@ Why it matters: Lightweight alerting mechanism for local events
 Tools: HTML + JS, or Python + Markdown to HTML generator
 Outcome: Clickable table of contents with all your PoCs
 Why it matters: Great for interviews or freelance clients
-
-🧭 Final Tips for Proof of Skills Success
-📌 Document Everything: README + screenshots + GIFs
-✍️ Write Case Studies: Turn each project into a short post on Medium
-🔗 Link to GitHub: Always provide access to source code
-💬 Explain Ethics: Especially for phishing/keyloggers — clarify educational purpose
-🧱 Build in Public: Share your process step-by-step on LinkedIn
-
-🎓 What’s Next?
-After you’ve completed these projects:
-✅ Apply for internships or freelance gigs
-🧠 Start working on bug bounty platforms
-🛠️ Contribute to open-source security tools
-📘 Package your learnings into an eBook or short course
