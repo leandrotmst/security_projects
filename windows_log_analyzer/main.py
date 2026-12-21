@@ -101,9 +101,10 @@ def load_all_logs(folder: Path) -> pd.DataFrame:
 # ETAPA 2: ANÁLISE / REGRAS DE DETECÇÃO (SIEM)
 # =============================================================================
 
-def detect_brute_force(df: pd.DataFrame, threshold: int = 5, window_minutes: int = 2) -> None:
+def detect_brute_force(df: pd.DataFrame, threshold: int = 5, window_minutes: int = 2) -> list[dict]:
     """Detecta IPs com muitas falhas de login (EventID 4625) em pouco tempo."""
     # Filtrar linhas com EventID == 4625
+    alerts: list[dict] = []
     failed = df[df["EventID"] == 4625]
     window = pd.Timedelta(minutes=window_minutes)
     # Agrupar por SourceIP
@@ -118,22 +119,20 @@ def detect_brute_force(df: pd.DataFrame, threshold: int = 5, window_minutes: int
         for i in range(len(timestamps) - threshold + 1):
             if timestamps[i + threshold - 1] - timestamps[i] <= window:
                 users = group["User"].unique().tolist()
-                print(
-                    f"[CRITICAL] Brute Force detectado! IP={ip} | "
-                    f"Usuários={users} | Total falhas={len(timestamps)} | "
-                    f"Início={timestamps[i]}"
-                )
-                print(
-                    f"[CRITICAL] Brute Force detectado! IP={ip} | "
-                    f"Usuários={users} | Total falhas={len(timestamps)} | "
-                    f"Início={timestamps[i]}"
-                )
+                alerts.append({
+                    "severity": "CRITICAL",
+                    "rule": "Brute Force",
+                    "details": f"IP={ip} | Users={users} | Total fails={len(timestamps)} | Start={timestamps[i]}"
+                })
                 break # evita repetir o mesmo alerta para o mesmo IP
 
+    return alerts
 
-def detect_password_spraying(df: pd.DataFrame, min_users: int = 4) -> None:
+
+def detect_password_spraying(df: pd.DataFrame, min_users: int = 4) -> list[dict]:
     """Detecta IPs testando falhas de login (4625) contra vários usuários diferentes."""
     # 1. Filtrar EventID == 4625 e agrupar por SourceIP
+    alerts: list[dict] = []
     failed = df[df["EventID"] == 4625]
 
     for ip, group in failed.groupby("SourceIP"):
@@ -142,12 +141,18 @@ def detect_password_spraying(df: pd.DataFrame, min_users: int = 4) -> None:
         
         # 3. Se >= `min_users`, imprimir alerta [CRITICAL]
         if unique_users >= min_users:
-            print(f"[CRITICAL]: Várias falhas de login detectadas! IP={ip} ")
+            alerts.append({
+                "severity": "CRITICAL",
+                "rule": "Password Spraying",
+                "details": f"IP={ip} | Distinct users targeted={unique_users}"
+            })
+    return alerts
 
 
-def detect_suspicious_success(df: pd.DataFrame) -> None:
+def detect_suspicious_success(df: pd.DataFrame) -> list[dict]:
     """Detecta login bem-sucedido (4624) de um IP que teve falhas antes ou de madrugada."""
     # 1. Conta quantas falhas (4625) cada IP teve e guarda só os IPs com >= 3
+    alerts: list[dict] = []
     failed_counts = df[df["EventID"] == 4625]["SourceIP"].value_counts()
     suspicious_ips = failed_counts[failed_counts >= 3].index
 
@@ -158,57 +163,80 @@ def detect_suspicious_success(df: pd.DataFrame) -> None:
     late_logins = df[(df["EventID"] == 4624) & (df["Timestamp"].dt.hour < 6)]
 
     for _, row in success_after_fail.iterrows():
-        print(
-            f"[WARNING] Logins after multiple fails detectado! IP={row['SourceIP']} | "
-            f"Usuário={row['User']} | "
-            f"Horário={row['Timestamp']}"
-        )
+        alerts.append({
+            "severity": "WARNING",
+            "rule": "Login After Failed Attempts",
+            "details": f"IP={row['SourceIP']} | User={row['User']} | Time={row['Timestamp']}",
+        })
 
     for _, row in late_logins.iterrows():
-        print(
-            f"[WARNING] Suspicious late logins success detectado! IP={row['SourceIP']} | "
-            f"Usuários={row['User']} | "
-            f"Horário={row['Timestamp']}"
-        )
-        
+        alerts.append({
+            "severity": "WARNING",
+            "rule": "Late-Night Login",
+            "details": f"IP={row['SourceIP']} | User={row['User']} | Time={row['Timestamp']}",
+        })
 
-def detect_critical_events(df: pd.DataFrame) -> None:
+    return alerts
+
+
+def detect_critical_events(df: pd.DataFrame) -> list[dict]:
     """Alerta imediatamente para eventos críticos (4740 lockout, 1102 log apagado)."""
-    # Filtra Logs com EventID in 4740 e 1102
-    critical_events = df[df["EventID"].isin([4740, 1102])] 
+    alerts: list[dict] = []
+    critical_events = df[df["EventID"].isin([4740, 1102])]
 
     for _, row in critical_events.iterrows():
-        event_id = row['EventID']
+        event_id = row["EventID"]
         if event_id == 4740:
-            print(
-                f"[WARNING] Account locked out! IP={row['SourceIP']} | "
-                f"Usuário={row['User']} | "
-                f"Horário={row['Timestamp']}"
-            )
+            alerts.append({
+                "severity": "WARNING",
+                "rule": "Account Lockout (4740)",
+                "details": f"IP={row['SourceIP']} | User={row['User']} | Time={row['Timestamp']}",
+            })
         elif event_id == 1102:
-            print(
-                f"[CRITICAL] Log apagado! IP={row['SourceIP']} | "
-                f"Usuário={row['User']} | "
-                f"Horário={row['Timestamp']}"
-            )
+            alerts.append({
+                "severity": "CRITICAL",
+                "rule": "Audit Log Cleared (1102)",
+                "details": f"IP={row['SourceIP']} | User={row['User']} | Time={row['Timestamp']}",
+            })
+
+    return alerts
 
 
 # =============================================================================
 # ETAPA 3: VISUALIZAÇÃO (MATPLOTLIB)
 # =============================================================================
 
-def plot_failed_logins(df: pd.DataFrame) -> None:
-    """Gera um gráfico de barras dos IPs com mais falhas de login (EventID 4625)."""
-    # Filtrar EventID == 4625 e contar por SourceIP (`value_counts()`)
-    failed_logins = df[df['EventID'] == 4625]["SourceIP"].value_counts().sort_values(ascending=True)
-    # Plotar gráfico de barras com título e rótulos nos eixos
+def plot_failed_logins(df: pd.DataFrame, save_path: Path | None = None) -> None:
+    """Gera um gráfico de barras dos IPs com mais falhas de login (EventID 4625).
+
+    Se `save_path` for informado (ex: uso no Flask), salva a imagem em modo headless
+    sem abrir janela GUI. Caso contrário, exibe o gráfico com `plt.show()`.
+    """
+    failed_logins = (
+        df[df["EventID"] == 4625]["SourceIP"].value_counts().sort_values(ascending=True)
+    )
+
+    if save_path is not None:
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        from matplotlib.figure import Figure
+
+        fig = Figure(figsize=(8, 4.5))
+        FigureCanvasAgg(fig)
+        ax = fig.subplots()
+        ax.barh(failed_logins.index, failed_logins.values, align="center")
+        ax.set_xlabel("Failed Login Attempts")
+        ax.set_ylabel("Source IP")
+        ax.set_title("Failed Logins by Source IP (EventID 4625)")
+        fig.tight_layout()
+        save_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(save_path, dpi=120)
+        return
+
     fig, ax = plt.subplots()
-    # Data
-    ax.barh(failed_logins.index, failed_logins.values, align='center')
-    ax.yaxis.set_inverted(True)
+    ax.barh(failed_logins.index, failed_logins.values, align="center")
     ax.set_xlabel("Failed Login Attempts")
     ax.set_ylabel("Source IP")
-    ax.set_title('How many IPs got failed logins?')
+    ax.set_title("Failed Logins by Source IP (EventID 4625)")
     plt.tight_layout()
     plt.show()
 
@@ -217,19 +245,26 @@ def plot_failed_logins(df: pd.DataFrame) -> None:
 # ETAPA 4: ORQUESTRAÇÃO
 # =============================================================================
 
+def run_analysis(folder: Path = LOG_FILES_PATH) -> tuple[pd.DataFrame, list[dict]]:
+    """Carrega todos os logs e retorna o DataFrame unificado e a lista de alertas."""
+    df = load_all_logs(folder)
+    alerts = (
+        detect_brute_force(df)
+        + detect_password_spraying(df)
+        + detect_suspicious_success(df)
+        + detect_critical_events(df)
+    )
+    return df, alerts
+
+
 def main() -> None:
-    # 1. Carregar e normalizar todos os logs
-    df = load_all_logs(LOG_FILES_PATH)
+    df, alerts = run_analysis(LOG_FILES_PATH)
     print(f"[*] Total de eventos carregados: {len(df)}")
     print(df.head())
+    print(f"\n[*] Alertas detectados ({len(alerts)}):")
+    for alert in alerts:
+        print(f"  [{alert['severity']}] {alert['rule']} — {alert['details']}")
 
-    # 2. Rodar detecções
-    detect_brute_force(df)
-    detect_password_spraying(df)
-    detect_suspicious_success(df)
-    detect_critical_events(df)
-
-    # 3. Gerar gráfico
     plot_failed_logins(df)
 
 

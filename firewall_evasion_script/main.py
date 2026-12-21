@@ -48,7 +48,7 @@ def test_outbound_port(host: str, port: int, timeout: float = 3.0) -> dict:
                 "status": f"ERROR ({e.strerror})"
             }
 
-def scan_targets(host: str, ports: list[int], max_workers: int = 10) -> list[dict]:
+def b_scan_targets(host: str, ports: list[int], max_workers: int = 10) -> list[dict]:
     task_queue: queue.Queue[tuple[str, int]] = queue.Queue()
     results: list[dict] = []
     results_lock = threading.Lock()
@@ -97,7 +97,7 @@ if __name__ == '__main__':
     print(f"[*] ICMP (ping) to {host}: {'ALLOWED' if icmp_ok else 'BLOCKED/NO RESPONSE'}")
     print(f"[*] Testing {len(PORTS)} outbound TCP ports on {host}...\n")
     
-    results = scan_targets(host, PORTS)
+    results = b_scan_targets(host, PORTS)
     for result in results:
         print(f"Port {result['port']:>5}/tcp -> {result['status']}")
 
