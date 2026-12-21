@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}JPEG Forensic Detector{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">JPEG Forensic Detector</h1>
+    <a href="{{ url_for('tools') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Tools</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="post" action="{{ url_for('tool_jpeg_detector') }}" enctype="multipart/form-data" class="row g-3 align-items-end">
+            <div class="col-md-9">
+                <label for="image" class="form-label">Select a JPEG file to inspect (.jpg / .jpeg)</label>
+                <input class="form-control" type="file" id="image" name="image" accept=".jpg,.jpeg" required>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-dark w-100">Analyze File</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if report %}
+<div class="card shadow-sm">
+    <div class="card-header fw-semibold d-flex justify-content-between align-items-center">
+        <span>Analysis: {{ report.filename }}</span>
+        {% if report.is_suspicious %}
+            <span class="badge text-bg-danger">SUSPICIOUS</span>
+        {% else %}
+            <span class="badge text-bg-success">CLEAN</span>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        <p class="mb-1"><strong>Total Size:</strong> {{ report.total_size }} bytes</p>
+        <p class="mb-1"><strong>Trailing Bytes after JPEG EOI (FF D9):</strong> {{ report.trailing_bytes }} bytes</p>
+        <p class="mb-3"><strong>Hidden ZIP Archive Detected:</strong> {{ "Yes" if report.has_zip else "No" }}</p>
+
+        {% if report.hidden_files %}
+            <h2 class="h6">Hidden Files Inside Archive</h2>
+            <table class="table table-sm table-bordered mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Filename</th>
+                        <th>Uncompressed Size</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in report.hidden_files %}
+                    <tr>
+                        <td class="font-monospace">{{ f.name }}</td>
+                        <td>{{ f.size }} bytes</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

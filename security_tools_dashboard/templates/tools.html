@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Tools — Security Tools Dashboard{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3">Security Tools Dashboard</h1>
+    <p class="text-muted">Welcome, <strong>{{ session.get("user_name") }}</strong> ({{ session.get("user_email") }}). Choose a tool below:</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h5 card-title">Password Checker &amp; Generator</h2>
+                <p class="card-text text-muted small flex-grow-1">Evaluate password strength and generate secure passwords with <code>secrets</code>.</p>
+                <a href="{{ url_for('tool_password') }}" class="btn btn-dark btn-sm align-self-start">Open Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h5 card-title">Port Scanner</h2>
+                <p class="card-text text-muted small flex-grow-1">Scan open TCP ports on a host or subnet and view detected services.</p>
+                <a href="{{ url_for('tool_port_scanner') }}" class="btn btn-dark btn-sm align-self-start">Open Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h5 card-title">Outbound Firewall Tester</h2>
+                <p class="card-text text-muted small flex-grow-1">Audit outbound TCP ports, ICMP reachability, and local firewall state.</p>
+                <a href="{{ url_for('tool_firewall') }}" class="btn btn-dark btn-sm align-self-start">Open Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h5 card-title">Windows Log Analyzer</h2>
+                <p class="card-text text-muted small flex-grow-1">Detect brute force, password spraying, and critical Windows Security events.</p>
+                <a href="{{ url_for('tool_log_analyzer') }}" class="btn btn-dark btn-sm align-self-start">Open Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h5 card-title">Packet Parser / IDS Simulator</h2>
+                <p class="card-text text-muted small flex-grow-1">Simulate DNS &amp; HTTP traffic with Scapy and inspect IDS alerts.</p>
+                <a href="{{ url_for('tool_packet_ids') }}" class="btn btn-dark btn-sm align-self-start">Open Tool</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h2 class="h5 card-title">JPEG Forensic Detector</h2>
+                <p class="card-text text-muted small flex-grow-1">Inspect JPEG files for trailing bytes or hidden appended ZIP archives.</p>
+                <a href="{{ url_for('tool_jpeg_detector') }}" class="btn btn-dark btn-sm align-self-start">Open Tool</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

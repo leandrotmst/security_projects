@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Port Scanner{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Port Scanner</h1>
+    <a href="{{ url_for('tools') }}" class="btn btn-outline-secondary btn-sm">&larr; Back to Tools</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="post" action="{{ url_for('tool_port_scanner') }}" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label for="ip" class="form-label">Target IP or Subnet</label>
+                <input type="text" class="form-control" id="ip" name="ip" value="{{ target or '127.0.0.1' }}" required>
+            </div>
+            <div class="col-md-2">
+                <label for="start_port" class="form-label">Start Port</label>
+                <input type="number" class="form-control" id="start_port" name="start_port" value="{{ start_port or 1 }}" min="1" max="65535" required>
+            </div>
+            <div class="col-md-2">
+                <label for="end_port" class="form-label">End Port</label>
+                <input type="number" class="form-control" id="end_port" name="end_port" value="{{ end_port or 1024 }}" min="1" max="65535" required>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-dark w-100">Run Scan</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% if results is defined and results is not none %}
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Open Ports Found: {{ results|length }}</span>
+        {% if elapsed is defined and elapsed is not none %}
+            <span class="text-muted small">Completed in {{ "%.2f"|format(elapsed) }}s</span>
+        {% endif %}
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>IP</th>
+                    <th>Port</th>
+                    <th>Service</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                <tr>
+                    <td class="font-monospace">{{ r.ip }}</td>
+                    <td>{{ r.port }}</td>
+                    <td>{{ r.service }}</td>
+                    <td><span class="badge text-bg-success">{{ r.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No open ports found in this range.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
