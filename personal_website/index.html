@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leandro Tomasetto — Cybersecurity &amp; Python Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a class="brand" href="index.html">leandro<span>.sec</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Sobre Mim</a></li>
+                <li><a href="tools.html">Security Tools</a></li>
+                <li><a href="#curriculo">Currículo</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero / Introdução -->
+        <section class="hero">
+            <span class="hero-tag">$ whoami — Python &amp; Cybersecurity</span>
+            <h1>Olá, eu sou o Leandro Tomasetto</h1>
+            <p>
+                Desenvolvedor focado em <strong>Python</strong> e <strong>Cibersegurança</strong>, construindo
+                ferramentas práticas de reconhecimento de rede, análise de logs (SIEM), detecção de pacotes (IDS),
+                forense digital e conscientização de segurança.
+            </p>
+
+            <div class="cta-group">
+                <a class="btn btn-primary" href="tools.html">Explorar Minhas Tools &rarr;</a>
+                <!-- Coloque o seu PDF em personal_website/assets/curriculo.pdf -->
+                <a class="btn btn-outline" href="assets/curriculo.pdf" target="_blank" rel="noopener">
+                    Baixar Currículo (PDF)
+                </a>
+            </div>
+
+            <div class="social-links" id="contato">
+                <a class="social-pill" href="https://github.com/leandrotmst" target="_blank" rel="noopener">
+                    GitHub
+                </a>
+                <!-- TODO: atualize com os seus links reais de LinkedIn, Instagram e E-mail -->
+                <a class="social-pill" href="https://www.linkedin.com/in/leandro-tomasetto" target="_blank" rel="noopener">
+                    LinkedIn
+                </a>
+                <a class="social-pill" href="https://www.instagram.com/leandro.tomasetto" target="_blank" rel="noopener">
+                    Instagram
+                </a>
+                <a class="social-pill" href="mailto:leandrotomasetto@gmail.com">
+                    E-mail
+                </a>
+            </div>
+        </section>
+
+        <!-- Habilidades Técnicas -->
+        <section id="curriculo">
+            <h2 class="section-title">Currículo &amp; Stack Técnica</h2>
+            <p class="section-subtitle">Principais tecnologias e áreas de atuação em segurança e desenvolvimento.</p>
+
+            <div class="skills-list" style="margin-bottom: 2rem;">
+                <span class="skill-chip">Python 3</span>
+                <span class="skill-chip">Flask &amp; Jinja2</span>
+                <span class="skill-chip">Sockets &amp; Threading</span>
+                <span class="skill-chip">Scapy (Packet Analysis)</span>
+                <span class="skill-chip">Pandas &amp; Matplotlib</span>
+                <span class="skill-chip">SQLite &amp; Auth Security</span>
+                <span class="skill-chip">SIEM / Log Parsing</span>
+                <span class="skill-chip">Network Recon &amp; Firewalls</span>
+                <span class="skill-chip">Digital Forensics</span>
+                <span class="skill-chip">Git &amp; GitHub</span>
+                <span class="skill-chip">Linux &amp; macOS</span>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <h3>Experiência &amp; Projetos</h3>
+                    <p>
+                        <strong>Security Projects Portfolio (2025–2026)</strong><br>
+                        Desenvolvimento de mais de 10 PoCs de cibersegurança em Python, incluindo scanner de portas
+                        multithread, analisador de logs Windows estilo SIEM, simulador de IDS com Scapy, detector
+                        forense de arquivos poliglotas JPEG/ZIP e um Dashboard Web unificado em Flask.
+                    </p>
+                    <p>
+                        <!-- TODO: adicione suas experiências profissionais anteriores aqui -->
+                        <em>Adicione aqui suas experiências profissionais ou freelas.</em>
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Formação &amp; Certificações</h3>
+                    <p>
+                        <!-- TODO: preencha com sua graduação, cursos e certificações -->
+                        <strong>Formação Acadêmica:</strong> Seu Curso — Sua Instituição<br>
+                        <strong>Estudos em andamento:</strong> Redes, Blue Team / SOC, AppSec e Python para Segurança.
+                    </p>
+                    <div class="card-actions">
+                        <a class="btn btn-outline btn-sm" href="assets/curriculo.pdf" target="_blank" rel="noopener">
+                            Abrir Currículo Completo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prévia das Tools -->
+        <section>
+            <h2 class="section-title">Projetos em Destaque</h2>
+            <p class="section-subtitle">Algumas das ferramentas open-source que desenvolvi no meu portfólio.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Security Tools Dashboard</h3>
+                        <span class="badge badge-dashboard">Web App</span>
+                    </div>
+                    <p>Painel Flask + Bootstrap 5 com cadastro/login seguro (SQLite + hashing) integrando 6 ferramentas.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-outline btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/security_tools_dashboard" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Windows Log Analyzer</h3>
+                        <span class="badge badge-advanced">SIEM</span>
+                    </div>
+                    <p>Parser multi-formato (.log, .txt, .csv) com detecção de Brute Force, Password Spraying e gráfico Matplotlib.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-outline btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/windows_log_analyzer" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Packet Parser / IDS Simulator</h3>
+                        <span class="badge badge-advanced">Scapy</span>
+                    </div>
+                    <p>Simulador de tráfego DNS e HTTP com regras leves de IDS para DNS Tunneling, SQLi e Path Traversal.</p>
+                    <div class="card-actions">
+                        <a class="btn btn-outline btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/packet_parser_simulator" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <a class="btn btn-primary" href="tools.html">Ver todas as 11 ferramentas &rarr;</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Leandro Tomasetto &middot;
+            <a href="https://github.com/leandrotmst/security_projects" target="_blank" rel="noopener">Repositório no GitHub</a>
+        </div>
+    </footer>
+</body>
+</html>

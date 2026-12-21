@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Tools — Leandro Tomasetto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a class="brand" href="index.html">leandro<span>.sec</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Sobre Mim</a></li>
+                <li><a href="tools.html" class="active">Security Tools</a></li>
+                <li><a href="index.html#curriculo">Currículo</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <h1 class="section-title">Minhas Security Tools (PoCs)</h1>
+            <p class="section-subtitle">
+                Todas as ferramentas desenvolvidas em Python para fins educacionais e portfólio de cibersegurança.
+            </p>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Todas (11)</button>
+                <button class="filter-btn" data-filter="network">Rede &amp; Recon</button>
+                <button class="filter-btn" data-filter="defense">Defesa &amp; SIEM</button>
+                <button class="filter-btn" data-filter="web">Web &amp; Awareness</button>
+                <button class="filter-btn" data-filter="forensics">Forense &amp; Utils</button>
+            </div>
+
+            <div class="grid" id="tools-grid">
+                <!-- 11. Security Tools Dashboard -->
+                <article class="card" data-category="web defense">
+                    <div class="card-header">
+                        <h3>11. Security Tools Dashboard</h3>
+                        <span class="badge badge-dashboard">Dashboard</span>
+                    </div>
+                    <p>Painel web local em Flask + Bootstrap 5 com cadastro/login seguro (SQLite + Werkzeug) integrando 6 ferramentas.</p>
+                    <div class="badges">
+                        <span class="badge">Flask</span>
+                        <span class="badge">Bootstrap 5</span>
+                        <span class="badge">SQLite</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/security_tools_dashboard" target="_blank" rel="noopener">Ver no GitHub</a>
+                        <a class="btn btn-outline btn-sm" href="http://127.0.0.1:5001" target="_blank" rel="noopener">Abrir Local (:5001)</a>
+                    </div>
+                </article>
+
+                <!-- 10. Packet Parser Simulator -->
+                <article class="card" data-category="network defense">
+                    <div class="card-header">
+                        <h3>10. Packet Parser / IDS Simulator</h3>
+                        <span class="badge badge-advanced">Advanced</span>
+                    </div>
+                    <p>Simula pacotes DNS e HTTP com Scapy (.pcap) e aplica regras leves de IDS (DNS Tunneling, SQLi, Path Traversal).</p>
+                    <div class="badges">
+                        <span class="badge">Scapy</span>
+                        <span class="badge">Logging</span>
+                        <span class="badge">IDS</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/packet_parser_simulator" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 9. Outbound Firewall Tester -->
+                <article class="card" data-category="network">
+                    <div class="card-header">
+                        <h3>9. Outbound Firewall Tester</h3>
+                        <span class="badge badge-advanced">Advanced</span>
+                    </div>
+                    <p>Auditoria de egress filtering: testa saída TCP em paralelo, conectividade ICMP e status do firewall do macOS.</p>
+                    <div class="badges">
+                        <span class="badge">socket</span>
+                        <span class="badge">threading</span>
+                        <span class="badge">subprocess</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/firewall_evasion_script" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 8. Windows Log Analyzer -->
+                <article class="card" data-category="defense">
+                    <div class="card-header">
+                        <h3>8. Windows Log Analyzer</h3>
+                        <span class="badge badge-advanced">Advanced</span>
+                    </div>
+                    <p>Ingestão de logs .log, .txt e .csv com detecção de Brute Force, Password Spraying, logins suspeitos e gráfico.</p>
+                    <div class="badges">
+                        <span class="badge">Pandas</span>
+                        <span class="badge">Regex</span>
+                        <span class="badge">Matplotlib</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/windows_log_analyzer" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 7. JPEG Binder & Forensic Detector -->
+                <article class="card" data-category="forensics">
+                    <div class="card-header">
+                        <h3>7. JPEG Binder &amp; Forensic Detector</h3>
+                        <span class="badge badge-intermediate">Intermediate</span>
+                    </div>
+                    <p>Simulação de esteganografia pós-EOF (JPEG + ZIP) com detector forense de bytes extras e extração com proteção contra Zip Slip.</p>
+                    <div class="badges">
+                        <span class="badge">zipfile</span>
+                        <span class="badge">PyInstaller</span>
+                        <span class="badge">Forensics</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/binder_image" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 6. Phishing Awareness PoC -->
+                <article class="card" data-category="web">
+                    <div class="card-header">
+                        <h3>6. Phishing Awareness PoC</h3>
+                        <span class="badge badge-intermediate">Intermediate</span>
+                    </div>
+                    <p>Simulação offline de conscientização contra phishing com máscara de senha, logs locais em JSON e painel de eventos.</p>
+                    <div class="badges">
+                        <span class="badge">Flask</span>
+                        <span class="badge">Jinja2</span>
+                        <span class="badge">Logging</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/phishing_page" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 5. Browser Autofill Simulation -->
+                <article class="card" data-category="web">
+                    <div class="card-header">
+                        <h3>5. Browser Autofill Simulation</h3>
+                        <span class="badge badge-intermediate">Intermediate</span>
+                    </div>
+                    <p>Demo educacional local demonstrando o risco de campos ocultos em formulários web com autofill e proteção contra XSS.</p>
+                    <div class="badges">
+                        <span class="badge">Flask</span>
+                        <span class="badge">HTML/CSS</span>
+                        <span class="badge">AppSec</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/browser_autofill_attack" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 4. Educational Keylogger PoC -->
+                <article class="card" data-category="forensics">
+                    <div class="card-header">
+                        <h3>4. Educational Keylogger PoC</h3>
+                        <span class="badge badge-intermediate">Intermediate</span>
+                    </div>
+                    <p>PoC educacional demonstrando monitoramento de entrada em baixo nível em ambiente controlado de testes.</p>
+                    <div class="badges">
+                        <span class="badge">pynput</span>
+                        <span class="badge">Logging</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/keylogger" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 3. Port Scanner -->
+                <article class="card" data-category="network">
+                    <div class="card-header">
+                        <h3>3. Multithreaded Port Scanner</h3>
+                        <span class="badge badge-beginner">Beginner</span>
+                    </div>
+                    <p>Scanner TCP para IPs ou sub-redes (CIDR) usando Queue + Lock + Threads com exportação para CSV e relatório HTML.</p>
+                    <div class="badges">
+                        <span class="badge">socket</span>
+                        <span class="badge">ipaddress</span>
+                        <span class="badge">threading</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/port_scanner" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 2. System Info & Geolocation -->
+                <article class="card" data-category="network forensics">
+                    <div class="card-header">
+                        <h3>2. System Info &amp; Geolocation</h3>
+                        <span class="badge badge-beginner">Beginner</span>
+                    </div>
+                    <p>Coleta fingerprint do SO, endereço MAC, IP público, provedor (ISP) e geolocalização via API IPinfo com variáveis de ambiente.</p>
+                    <div class="badges">
+                        <span class="badge">platform</span>
+                        <span class="badge">requests</span>
+                        <span class="badge">dotenv</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/system_geolocation" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+
+                <!-- 1. Password Strength Checker & Generator -->
+                <article class="card" data-category="forensics">
+                    <div class="card-header">
+                        <h3>1. Password Checker &amp; Generator</h3>
+                        <span class="badge badge-beginner">Beginner</span>
+                    </div>
+                    <p>Validador com cálculo de entropia em bits e gerador criptograficamente seguro (secrets), com GUI Tkinter e módulo reutilizável.</p>
+                    <div class="badges">
+                        <span class="badge">secrets</span>
+                        <span class="badge">Tkinter</span>
+                        <span class="badge">Entropy</span>
+                    </div>
+                    <div class="card-actions">
+                        <a class="btn btn-primary btn-sm" href="https://github.com/leandrotmst/security_projects/tree/main/password_manager" target="_blank" rel="noopener">Ver no GitHub</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            &copy; 2026 Leandro Tomasetto &middot;
+            <a href="index.html">Voltar para Sobre Mim</a>
+        </div>
+    </footer>
+
+    <script>
+        const buttons = document.querySelectorAll(".filter-btn");
+        const cards = document.querySelectorAll("#tools-grid .card");
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                buttons.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const filter = btn.dataset.filter;
+                cards.forEach((card) => {
+                    const categories = card.dataset.category.split(" ");
+                    const match = filter === "all" || categories.includes(filter);
+                    card.classList.toggle("hidden", !match);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
