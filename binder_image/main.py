@@ -1,3 +1,4 @@
+import io
 import os
 import zipfile
 from pathlib import Path
@@ -19,42 +20,79 @@ def bundle(cover_jpg: Path, payload_file: Path, output_jpg: Path) -> None:
     print(f"Original image: {os.path.getsize(cover_jpg)} bytes")
     print(f"Bundled image: {os.path.getsize(output_jpg)} bytes")
 
-def detect(image_path: Path) -> bool:
-    """Inspect a JPEG file for trailing bytes or an appended ZIP archive."""
-    data = image_path.read_bytes()
+def analyze_jpeg_bytes(data: bytes, filename: str = "image.jpg") -> dict:
+    """Inspect raw JPEG bytes in memory for trailing bytes or an appended ZIP archive."""
     total_size = len(data)
+    base_report = {
+        "filename": filename,
+        "valid_jpeg": False,
+        "total_size": total_size,
+        "is_suspicious": False,
+        "trailing_bytes": 0,
+        "jpeg_end": 0,
+        "has_zip": False,
+        "hidden_files": [],
+        "error": None,
+    }
 
     if not data.startswith(b"\xff\xd8"):
-        print(f"[!] {image_path.name} does not start with a valid JPEG header (FF D8).")
-        return False
+        base_report["error"] = f"{filename} does not start with a valid JPEG header (FF D8)."
+        return base_report
 
-    has_zip = zipfile.is_zipfile(image_path)
     zip_sig_index = data.find(b"PK\x03\x04")
+    has_zip = zipfile.is_zipfile(io.BytesIO(data))
 
-    # Find the JPEG End-Of-Image marker (FF D9).
-    # If a ZIP starts at zip_sig_index, search before it so random FF D9 bytes
-    # inside the compressed payload don't fool the detector.
+    # Find the JPEG End-Of-Image marker (FF D9) before any appended ZIP payload.
     search_end = zip_sig_index if zip_sig_index != -1 else total_size
     eoi_index = data.rfind(b"\xff\xd9", 0, search_end)
 
     if eoi_index == -1:
-        print(f"[!] {image_path.name}: JPEG EOI marker (FF D9) not found.")
-        return False
+        base_report["error"] = f"{filename}: JPEG EOI marker (FF D9) not found."
+        return base_report
 
     jpeg_end = eoi_index + 2
     trailing_bytes = total_size - jpeg_end
+    hidden_files: list[dict] = []
 
-    print(f"\n[*] Analyzing: {image_path.name} ({total_size} bytes)")
-    if trailing_bytes == 0 and not has_zip:
+    if has_zip:
+        with zipfile.ZipFile(io.BytesIO(data), "r") as zf:
+            for info in zf.infolist():
+                hidden_files.append({"name": info.filename, "size": info.file_size})
+
+    return {
+        "filename": filename,
+        "valid_jpeg": True,
+        "total_size": total_size,
+        "is_suspicious": trailing_bytes > 0 or has_zip,
+        "trailing_bytes": trailing_bytes,
+        "jpeg_end": jpeg_end,
+        "has_zip": has_zip,
+        "hidden_files": hidden_files,
+        "error": None,
+    }
+
+
+def detect(image_path: Path) -> bool:
+    """Inspect a JPEG file on disk and print forensic findings."""
+    report = analyze_jpeg_bytes(image_path.read_bytes(), filename=image_path.name)
+
+    if not report["valid_jpeg"]:
+        print(f"[!] {report['error']}")
+        return False
+
+    print(f"\n[*] Analyzing: {report['filename']} ({report['total_size']} bytes)")
+    if not report["is_suspicious"]:
         print("[+] CLEAN: No trailing data found after JPEG EOI (FF D9).")
         return False
 
-    print(f"[!] ALERT: Found {trailing_bytes} extra byte(s) after JPEG EOI (offset {jpeg_end}).")
-    if has_zip:
+    print(
+        f"[!] ALERT: Found {report['trailing_bytes']} extra byte(s) after JPEG EOI "
+        f"(offset {report['jpeg_end']})."
+    )
+    if report["has_zip"]:
         print("[!] ALERT: Valid ZIP archive detected inside the image!")
-        with zipfile.ZipFile(image_path, "r") as zf:
-            for info in zf.infolist():
-                print(f"    - Hidden file: {info.filename} ({info.file_size} bytes uncompressed)")
+        for item in report["hidden_files"]:
+            print(f"    - Hidden file: {item['name']} ({item['size']} bytes uncompressed)")
     return True
 
 def extract(image_path: Path, output_dir: Path) -> list[Path]:
