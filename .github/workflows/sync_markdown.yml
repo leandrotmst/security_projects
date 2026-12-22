@@ -1,0 +1,38 @@
+name: Sync README to Article HTML
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.5"
+
+      - name: Install dependencies
+        run: pip install markdown html2text requests python-dotenv
+
+      - name: Convert README to HTML (with secret scan)
+        env:
+          GITHUB_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: python markdown_medium_sync/main.py --input README.md
+
+      - name: Upload generated article artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: synced-article-html
+          path: markdown_medium_sync/output/
+          retention-days: 14
