@@ -1,0 +1,631 @@
+
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Cybersecurity PoC Index (15 Projects)</title>
+            <style>
+                :root {
+                    --bg: #0d1117;
+                    --surface: #161b22;
+                    --border: #30363d;
+                    --text: #e6edf3;
+                    --muted: #8b949e;
+                    --accent: #58a6ff;
+                    --green: #3fb950;
+                }
+                * { box-sizing: border-box; }
+                html { scroll-behavior: smooth; }
+                body {
+                    margin: 0;
+                    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                    background: var(--bg);
+                    color: var(--text);
+                    line-height: 1.6;
+                }
+                .layout {
+                    display: grid;
+                    grid-template-columns: 300px 1fr;
+                    min-height: 100vh;
+                }
+                aside {
+                    background: var(--surface);
+                    border-right: 1px solid var(--border);
+                    padding: 1.5rem 1.25rem;
+                    position: sticky;
+                    top: 0;
+                    height: 100vh;
+                    overflow-y: auto;
+                }
+                aside h1 {
+                    font-size: 1.15rem;
+                    margin: 0 0 0.25rem;
+                }
+                .count {
+                    font-size: 0.85rem;
+                    color: var(--muted);
+                    margin-bottom: 1rem;
+                }
+                #search {
+                    width: 100%;
+                    padding: 0.55rem 0.75rem;
+                    border-radius: 8px;
+                    border: 1px solid var(--border);
+                    background: var(--bg);
+                    color: var(--text);
+                    margin-bottom: 1rem;
+                    font-size: 0.9rem;
+                }
+                #search:focus {
+                    outline: none;
+                    border-color: var(--accent);
+                }
+                .toc {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.3rem;
+                }
+                .toc a {
+                    display: block;
+                    padding: 0.45rem 0.65rem;
+                    border-radius: 6px;
+                    color: var(--muted);
+                    text-decoration: none;
+                    font-size: 0.88rem;
+                    transition: background 0.15s, color 0.15s;
+                }
+                .toc a:hover {
+                    background: rgba(88, 166, 255, 0.12);
+                    color: var(--text);
+                }
+                main {
+                    padding: 2rem 2.5rem;
+                    max-width: 960px;
+                    width: 100%;
+                }
+                .poc-card {
+                    background: var(--surface);
+                    border: 1px solid var(--border);
+                    border-radius: 12px;
+                    padding: 1.5rem 1.75rem;
+                    margin-bottom: 1.5rem;
+                }
+                .poc-toolbar {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    gap: 0.75rem;
+                    margin-bottom: 1rem;
+                    padding-bottom: 0.75rem;
+                    border-bottom: 1px solid var(--border);
+                }
+                .folder-badge {
+                    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                    font-size: 0.82rem;
+                    color: var(--green);
+                    background: rgba(63, 185, 80, 0.12);
+                    padding: 0.2rem 0.6rem;
+                    border-radius: 6px;
+                }
+                .github-btn {
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: var(--accent);
+                    text-decoration: none;
+                }
+                .github-btn:hover { text-decoration: underline; }
+                .markdown-body h1 { font-size: 1.45rem; margin-top: 0; }
+                .markdown-body h2 { font-size: 1.1rem; color: var(--accent); margin-top: 1.25rem; }
+                .markdown-body pre {
+                    background: var(--bg);
+                    border: 1px solid var(--border);
+                    padding: 0.9rem 1rem;
+                    border-radius: 8px;
+                    overflow-x: auto;
+                }
+                .markdown-body code {
+                    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                    font-size: 0.88em;
+                }
+                .markdown-body a { color: var(--accent); }
+                .hidden { display: none !important; }
+                @media (max-width: 820px) {
+                    .layout { grid-template-columns: 1fr; }
+                    aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+                    main { padding: 1.25rem; }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="layout">
+                <aside>
+                    <h1>Security PoC Index</h1>
+                    <div class="count"><span id="visible-count">15</span> of 15 projects</div>
+                    <input type="search" id="search" placeholder="Filter by keyword (e.g. flask, scapy)...">
+                    <ul class="toc" id="toc">
+                        <li><a href="#password_manager" data-search="1. password strength checker &amp; generator password_manager">1. Password Strength Checker &amp; Generator</a></li><li><a href="#system_geolocation" data-search="2. system info &amp; geolocation extractor system_geolocation">2. System Info &amp; Geolocation Extractor</a></li><li><a href="#port_scanner" data-search="3. multithreaded port scanner port_scanner">3. Multithreaded Port Scanner</a></li><li><a href="#keylogger" data-search="4. educational keylogger poc keylogger">4. Educational Keylogger PoC</a></li><li><a href="#browser_autofill_attack" data-search="5. browser autofill attack simulation browser_autofill_attack">5. Browser Autofill Attack Simulation</a></li><li><a href="#phishing_page" data-search="6. phishing page poc (offline awareness) phishing_page">6. Phishing Page PoC (Offline Awareness)</a></li><li><a href="#binder_image" data-search="7. jpeg binder &amp; forensic detector binder_image">7. JPEG Binder &amp; Forensic Detector</a></li><li><a href="#windows_log_analyzer" data-search="8. windows log analyzer (mini-siem) windows_log_analyzer">8. Windows Log Analyzer (Mini-SIEM)</a></li><li><a href="#firewall_evasion_script" data-search="9. outbound firewall tester (egress auditor) firewall_evasion_script">9. Outbound Firewall Tester (Egress Auditor)</a></li><li><a href="#packet_parser_simulator" data-search="10. packet parser &amp; lightweight ids simulator packet_parser_simulator">10. Packet Parser &amp; Lightweight IDS Simulator</a></li><li><a href="#security_tools_dashboard" data-search="11. flask-based security tools dashboard security_tools_dashboard">11. Flask-Based Security Tools Dashboard</a></li><li><a href="#personal_website" data-search="12. personal website for tools &amp; reports personal_website">12. Personal Website for Tools &amp; Reports</a></li><li><a href="#markdown_medium_sync" data-search="13. markdown to medium / dev.to sync pipeline markdown_medium_sync">13. Markdown to Medium / Dev.to Sync Pipeline</a></li><li><a href="#email_alert_bot" data-search="14. email notification bot (for security alerts) email_alert_bot">14. Email Notification Bot (for Security Alerts)</a></li><li><a href="#poc_index" data-search="15. proof of concept index page poc_index">15. Proof of Concept Index Page</a></li>
+                    </ul>
+                </aside>
+                <main id="cards">
+                    
+            <article class="poc-card" id="password_manager" data-search="1. password strength checker &amp; generator password_manager">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">password_manager/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/password_manager" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>1. Password Strength Checker &amp; Generator</h1>
+<p>A Python password hygiene tool with a <strong>Tkinter desktop GUI</strong> and reusable library functions (<code>validate_password</code>, <code>generate_password</code>) used by the Flask Security Tools Dashboard.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Cryptographically secure password generation</strong> using <code>secrets</code> and <code>string</code> (enforcing lowercase, uppercase, digits, and punctuation).</li>
+<li><strong>Strength &amp; entropy evaluation</strong> computing charset entropy in bits (<code>length * log2(pool_size)</code>) and returning actionable feedback (<code>WEAK</code>, <code>MEDIUM</code>, <code>STRONG</code>).</li>
+<li><strong>Decoupled architecture:</strong> GUI launches only under <code>if __name__ == "__main__"</code>, allowing headless imports from other modules without requiring Tkinter.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>secrets</code>, <code>string</code>, <code>math</code>, <code>tkinter</code> (Python standard library)</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">python password_manager/main.py
+</code></pre>
+<h2>Security Takeaway</h2>
+<p>Demonstrates why <code>secrets</code> (CSPRNG) must be used instead of <code>random</code> for credential generation, and how character-set entropy measures brute-force resistance.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="system_geolocation" data-search="2. system info &amp; geolocation extractor system_geolocation">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">system_geolocation/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/system_geolocation" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>2. System Info &amp; Geolocation Extractor</h1>
+<p>A system fingerprinting and network footprinting script that collects local host metadata and queries the IPinfo API for public IP, ISP, and approximate geolocation.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Local system fingerprinting:</strong> OS name, release version, CPU architecture, hostname, and MAC address.</li>
+<li><strong>Network footprinting:</strong> fetches public IP, ISP/organization, city/region, and coordinates via <code>https://ipinfo.io/json</code>.</li>
+<li><strong>Safe secret handling:</strong> loads <code>IPINFO_TOKEN</code> from <code>.env</code> via <code>python-dotenv</code> (never hardcoded).</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>platform</code>, <code>os</code> (standard library)</li>
+<li><code>getmac</code>, <code>requests</code>, <code>python-dotenv</code></li>
+</ul>
+<h2>Setup &amp; Run</h2>
+<ol>
+<li>Add <code>IPINFO_TOKEN=&lt;your_token&gt;</code> to the root <code>.env</code> file (see <code>.env-example</code>).</li>
+<li>Run:</li>
+</ol>
+<pre><code class="language-bash">pip install getmac requests python-dotenv
+python system_geolocation/main.py
+</code></pre>
+<h2>Ethical &amp; Privacy Note</h2>
+<p>Never commit real public IP addresses, MAC addresses, or API tokens to version control.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="port_scanner" data-search="3. multithreaded port scanner port_scanner">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">port_scanner/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/port_scanner" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>3. Multithreaded Port Scanner</h1>
+<p>A fast TCP port scanner supporting single IPs and CIDR subnets (<code>ipaddress</code>), built with a pure Python <strong>Worker Pool</strong> (<code>threading.Thread</code>, <code>queue.Queue</code>, <code>threading.Lock</code>) and automated CSV/HTML reporting.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>IP &amp; CIDR subnet support:</strong> scans a single host (e.g., <code>127.0.0.1</code>) or an entire subnet (<code>192.168.1.0/24</code>).</li>
+<li><strong>Concurrency with pure <code>threading</code>:</strong> uses a thread-safe <code>Queue</code> of <code>(ip, port)</code> tasks and a <code>Lock</code> protecting shared results, sorted by IP and port on completion.</li>
+<li><strong>Service identification:</strong> maps open ports via a <code>COMMON_PORTS</code> dictionary with fallback to <code>socket.getservbyport()</code>.</li>
+<li><strong>Reporting:</strong> exports results to <code>port_scanner/report.csv</code> and <code>port_scanner/report.html</code> (using <code>html.escape()</code> to prevent HTML injection).</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>socket</code>, <code>threading</code>, <code>queue</code>, <code>ipaddress</code>, <code>csv</code>, <code>html</code>, <code>pathlib</code> (standard library)</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">python port_scanner/main.py
+</code></pre>
+<h2>Ethical Note</h2>
+<p>Only scan <code>127.0.0.1</code> or networks and hosts you own or have explicit authorization to test.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="keylogger" data-search="4. educational keylogger poc keylogger">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">keylogger/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/keylogger" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>4. Educational Keylogger PoC</h1>
+<p>A controlled proof-of-concept demonstrating low-level keyboard event listening, active window enumeration, MAC collection, and automated SMTP reporting.</p>
+<h2>Features</h2>
+<ul>
+<li>Captures keystrokes in a local test session using <code>pynput.keyboard.Listener</code> (stops cleanly on <code>Esc</code>).</li>
+<li>Collects local MAC address (<code>getmac</code>) and open window titles (<code>pywinctl</code>).</li>
+<li>Sends the session summary via SSL SMTP (<code>smtplib.SMTP_SSL</code>) using credentials stored in <code>.env</code>.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>pynput</code>, <code>pywinctl</code>, <code>getmac</code>, <code>python-dotenv</code></li>
+<li><code>smtplib</code>, <code>email.message</code>, <code>os</code> (standard library)</li>
+</ul>
+<h2>Setup &amp; Run</h2>
+<ol>
+<li>Configure <code>SENDER_EMAIL</code>, <code>APP_PASSWORD</code>, and <code>RECEIVER_EMAIL</code> in <code>.env</code> (never commit <code>.env</code>).</li>
+<li>Run in your own test environment:</li>
+</ol>
+<pre><code class="language-bash">pip install pynput pywinctl getmac python-dotenv
+python keylogger/main.py
+</code></pre>
+<h2>Ethical Note</h2>
+<p><strong>Strictly for educational use on systems you own.</strong> Always disclose monitoring software and never deploy without explicit written consent.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="browser_autofill_attack" data-search="5. browser autofill attack simulation browser_autofill_attack">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">browser_autofill_attack/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/browser_autofill_attack" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>5. Browser Autofill Attack Simulation</h1>
+<p>A local Flask security-awareness web app demonstrating how visually hidden form fields can capture extra personal information when users accept browser autofill.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Interactive demo form (<code>/login</code>):</strong> displays visible fields (<code>Full Name</code>, <code>E-mail</code>) alongside off-screen CSS fields (<code>street-address</code>, <code>tel</code>, <code>postal-code</code>, <code>organization</code>) with a <strong>"Reveal hidden fields"</strong> toggle button.</li>
+<li><strong>Educational result page (<code>/result</code>):</strong> compares visible vs. hidden fields received by the server, flagging exposed fields and listing defensive mitigations.</li>
+<li><strong>AppSec hardening:</strong> uses Jinja2 auto-escaping (XSS protection), <code>os.urandom(24)</code> session secret, and defensive headers (<code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>).</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>Flask</code>, <code>Jinja2</code>, HTML/CSS/JS</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install flask
+python browser_autofill_attack/main.py
+</code></pre>
+<p>Open <code>http://127.0.0.1:5000</code> locally and test using dummy autofill profile data.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="phishing_page" data-search="6. phishing page poc (offline awareness) phishing_page">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">phishing_page/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/phishing_page" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>6. Phishing Page PoC (Offline Awareness)</h1>
+<p>An offline, local-only Flask simulation designed for security awareness training — demonstrating social-engineering urgency tactics, structured local event logging, and red-flag education.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Simulated password-reset page (<code>/login</code>):</strong> uses a generic fictional alert without cloning any real third-party brand.</li>
+<li><strong>Safe local logging (<code>events.log</code>):</strong> records timestamp, local IP, User-Agent, username, and email as JSON Lines while <strong>masking passwords</strong> (<code>*</code> + length only, never plaintext).</li>
+<li><strong>Awareness screen (<code>/awareness</code>):</strong> explains the simulation and highlights red flags (false urgency, HTTP/local URL, unexpected reset prompts).</li>
+<li><strong>Logs dashboard (<code>/logs</code>):</strong> displays all recorded simulation attempts in a responsive table.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>Flask</code>, <code>Jinja2</code>, <code>logging</code>, <code>json</code>, <code>pathlib</code></li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install flask
+python phishing_page/main.py
+</code></pre>
+<p>Open <code>http://127.0.0.1:5000</code> locally and test with dummy data.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="binder_image" data-search="7. jpeg binder &amp; forensic detector binder_image">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">binder_image/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/binder_image" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>7. JPEG Binder &amp; Forensic Detector</h1>
+<p>An educational steganography and digital forensics PoC demonstrating <strong>JPEG + ZIP polyglot files (post-EOF appending)</strong> alongside a forensic detector and safe extractor.</p>
+<h2>Features</h2>
+<ul>
+<li><strong><code>bundle()</code>:</strong> compresses a benign PyInstaller test binary (<code>dist/hello</code>) with <code>zipfile</code> and appends it after a JPEG image's <code>FF D9</code> End-of-Image marker into <code>output.jpg</code>.</li>
+<li><strong><code>analyze_jpeg_bytes()</code> &amp; <code>detect()</code>:</strong> inspects JPEG headers (<code>FF D8</code>), locates the true <code>FF D9</code> marker before any <code>PK\x03\x04</code> signature, reports trailing byte counts, and lists hidden archive members in memory (<code>io.BytesIO</code>).</li>
+<li><strong><code>extract()</code>:</strong> safely extracts appended ZIP contents with <strong>Zip Slip (Path Traversal) protection</strong> (<code>target_path.is_relative_to(...)</code>).</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>zipfile</code>, <code>io</code>, <code>os</code>, <code>pathlib</code> (standard library)</li>
+<li><code>pyinstaller</code> (for building the benign <code>hello.py</code> test executable)</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pyinstaller --onefile binder_image/hello.py --distpath binder_image/dist
+python binder_image/main.py
+</code></pre>
+<h2>Ethical Note</h2>
+<p>For digital forensics and steganography education only — never used for real exploitation.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="windows_log_analyzer" data-search="8. windows log analyzer (mini-siem) windows_log_analyzer">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">windows_log_analyzer/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/windows_log_analyzer" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>8. Windows Log Analyzer (Mini-SIEM)</h1>
+<p>A multi-format Windows Security Event Log parser and anomaly detector built with <code>pandas</code>, <code>re</code>, <code>glob</code>, and <code>matplotlib</code> — also integrated directly into the Flask Dashboard and Email Alert Bot.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Multi-format ingestion:</strong> discovers and normalizes <code>.log</code>, <code>.txt</code>, and <code>.csv</code> files from <code>sample_logs/</code> into a single unified, chronologically sorted <code>pandas.DataFrame</code>.</li>
+<li><strong>SIEM detection rules (<code>run_analysis()</code>):</strong></li>
+<li><strong>Brute Force (<code>4625</code>):</strong> sliding time-window check (<code>&gt;= 5</code> failures per IP within 2 minutes).</li>
+<li><strong>Password Spraying (<code>4625</code>):</strong> flags IPs targeting <code>&gt;= 4</code> distinct usernames.</li>
+<li><strong>Suspicious Success (<code>4624</code>):</strong> logins after multiple failures or late-night logins (<code>&lt; 06:00</code>).</li>
+<li><strong>Critical Events:</strong> immediate alerts for Account Lockout (<code>4740</code>) and Audit Log Cleared (<code>1102</code>).</li>
+<li><strong>Visualization:</strong> horizontal bar chart of failed logins by source IP, supporting both interactive CLI (<code>plt.show()</code>) and headless PNG export (<code>FigureCanvasAgg</code>) for Flask.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>pandas</code>, <code>matplotlib</code>, <code>re</code>, <code>glob</code>, <code>pathlib</code></li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install pandas matplotlib
+python windows_log_analyzer/main.py
+</code></pre>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="firewall_evasion_script" data-search="9. outbound firewall tester (egress auditor) firewall_evasion_script">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">firewall_evasion_script/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/firewall_evasion_script" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>9. Outbound Firewall Tester (Egress Auditor)</h1>
+<p>An authorized egress-filtering auditing tool that tests which outbound TCP ports and ICMP traffic are allowed, dropped (timeout), or rejected by the current network's firewall.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Local firewall inspection (<code>subprocess</code>):</strong> reads macOS Application Firewall status (<code>socketfilterfw --getglobalstate</code>) safely using argument lists (no <code>shell=True</code>, preventing Command Injection).</li>
+<li><strong>ICMP reachability check:</strong> tests outbound ping connectivity to the target host.</li>
+<li><strong>Multithreaded outbound TCP audit:</strong> tests common egress ports (<code>21, 22, 23, 25, 53, 80, 110, 143, 443, 445, 587, 3389, 8080, 8443</code>) against <code>portquiz.net</code> using <code>Queue</code> + <code>Lock</code> + <code>threading.Thread</code>, distinguishing <code>ALLOWED</code>, <code>Filtered (TIMEOUT)</code>, and <code>REJECTED</code>.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>socket</code>, <code>subprocess</code>, <code>threading</code>, <code>queue</code> (standard library)</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">python firewall_evasion_script/main.py
+</code></pre>
+<h2>Ethical Note</h2>
+<p>Use only on networks you own or have permission to audit. Keep port lists targeted when testing public endpoints like <code>portquiz.net</code>.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="packet_parser_simulator" data-search="10. packet parser &amp; lightweight ids simulator packet_parser_simulator">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">packet_parser_simulator/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/packet_parser_simulator" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>10. Packet Parser &amp; Lightweight IDS Simulator</h1>
+<p>An offline network packet simulator and lightweight Intrusion Detection System (IDS) built with <code>scapy</code> and <code>logging</code> — no root privileges or live packet sniffing required.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Synthetic traffic generation:</strong> builds normal and suspicious DNS (<code>UDP/53</code>) and HTTP (<code>TCP/80</code>) packets, saves them to <code>sample_traffic.pcap</code> (<code>wrpcap</code>), and reads them back (<code>rdpcap</code>).</li>
+<li><strong>DNS IDS rules:</strong> detects potential <strong>DNS Tunneling</strong> (abnormally long domain names &gt; 50 chars) and known malicious C2 domains.</li>
+<li><strong>HTTP IDS rules:</strong> parses request lines and headers (<code>Host</code>, <code>User-Agent</code>) to flag scanner User-Agents (<code>sqlmap</code>, <code>nikto</code>, <code>nmap</code>, <code>masscan</code>), <strong>Path Traversal</strong> (<code>../</code>), <strong>SQL Injection</strong> (<code>' or 1=1</code>, <code>union select</code>), and <strong>Sensitive File Access</strong> (<code>/.env</code>, <code>/etc/passwd</code>).</li>
+<li><strong>Structured logging &amp; reuse:</strong> logs alerts to console and <code>ids_alerts.log</code>, and exposes <code>run_simulation()</code> returning structured events for the Flask Dashboard.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>scapy</code>, <code>logging</code>, <code>pathlib</code></li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install scapy
+python packet_parser_simulator/main.py
+</code></pre>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="security_tools_dashboard" data-search="11. flask-based security tools dashboard security_tools_dashboard">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">security_tools_dashboard/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/security_tools_dashboard" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>11. Flask-Based Security Tools Dashboard</h1>
+<p>A self-contained local web dashboard (Flask + Bootstrap 5 + SQLite) with user registration/authentication that integrates 6 cybersecurity tools built in this repository.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Authentication &amp; security hardening:</strong></li>
+<li>User registration and login stored in local SQLite (<code>users.db</code>) using parameterized queries (anti-SQLi).</li>
+<li>Password hashing via <code>werkzeug.security</code> (<code>generate_password_hash</code> / <code>check_password_hash</code>).</li>
+<li>Route protection with <code>@login_required</code>, <code>HttpOnly</code> / <code>SameSite=Lax</code> session cookies, and <code>X-Content-Type-Options</code> / <code>X-Frame-Options</code> headers.</li>
+<li><strong>Integrated tools (zero duplicated logic — imported directly from sibling modules):</strong></li>
+<li>Password Checker &amp; Generator (<code>password_manager</code>)</li>
+<li>Multithreaded Port Scanner (<code>port_scanner</code>)</li>
+<li>Outbound Firewall Tester (<code>firewall_evasion_script</code>)</li>
+<li>Windows Log Analyzer + Matplotlib Chart (<code>windows_log_analyzer</code>)</li>
+<li>Packet Parser / IDS Simulator (<code>packet_parser_simulator</code>)</li>
+<li>JPEG Forensic Detector (<code>binder_image</code>, in-memory upload analysis)</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>Flask</code>, <code>Jinja2</code>, <code>Bootstrap 5</code>, <code>SQLite3</code>, <code>Werkzeug</code>, <code>logging</code></li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install flask pandas matplotlib scapy
+python security_tools_dashboard/main.py
+</code></pre>
+<p>Open <code>http://127.0.0.1:5001</code> (uses port <code>5001</code> to avoid conflicts with macOS AirPlay Receiver on port <code>5000</code>).</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="personal_website" data-search="12. personal website for tools &amp; reports personal_website">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">personal_website/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/personal_website" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>12. Personal Website for Tools &amp; Reports</h1>
+<p>A responsive dark-themed static portfolio website ready for <strong>GitHub Pages</strong> or <strong>Netlify</strong>, featuring a personal bio/resume page and a filterable catalog of all developed security tools.</p>
+<h2>Features</h2>
+<ul>
+<li><strong><code>index.html</code> (About &amp; Resume):</strong> introduction, technical stack chips, experience/education sections, social links (GitHub, LinkedIn, Instagram, Email), and PDF resume download button (<code>assets/curriculo.pdf</code>).</li>
+<li><strong><code>tools.html</code> (Tools Catalog):</strong> interactive JavaScript category filter (<em>Network &amp; Recon</em>, <em>Defense &amp; SIEM</em>, <em>Web &amp; Awareness</em>, <em>Forensics &amp; Utils</em>) linking directly to every project in the repository.</li>
+<li><strong><code>styles.css</code>:</strong> custom dark cybersecurity theme with zero external build dependencies.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li>HTML5, CSS3, Vanilla JavaScript</li>
+</ul>
+<h2>How to Preview Locally</h2>
+<pre><code class="language-bash">python3 -m http.server 8000 --directory personal_website
+</code></pre>
+<p>Open <code>http://127.0.0.1:8000</code>. To deploy for free, publish <code>personal_website/</code> on <strong>Netlify</strong> or <strong>GitHub Pages</strong>.</p>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="markdown_medium_sync" data-search="13. markdown to medium / dev.to sync pipeline markdown_medium_sync">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">markdown_medium_sync/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/markdown_medium_sync" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>13. Markdown to Medium / Dev.to Sync Pipeline</h1>
+<p>An automated documentation-to-blog pipeline that converts any GitHub <code>README.md</code> into clean HTML and metadata with built-in <strong>secret scanning</strong>, optional draft publishing via API, and a <strong>GitHub Actions</strong> workflow.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Preventive Secret Scanning (<code>scan_for_secrets</code>):</strong> blocks export/publishing if private keys, GitHub/AWS tokens, or hardcoded credentials are detected in the Markdown.</li>
+<li><strong>Conversion (<code>markdown</code> + <code>html2text</code>):</strong> generates styled <code>output/article.html</code> (ready for Medium's <em>Import a story</em>), rewrites relative links to absolute GitHub URLs, and computes word count, excerpt, and reading time in <code>output/article_meta.json</code>.</li>
+<li><strong>Safe draft publishing:</strong> optional <code>--publish devto</code> or <code>--publish medium</code> reads tokens strictly from <code>.env</code> / GitHub Secrets and always creates drafts (<code>published=False</code>).</li>
+<li><strong>CI Automation:</strong> includes <code>.github/workflows/sync_markdown.yml</code> with least-privilege <code>contents: read</code> permissions.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>markdown</code>, <code>html2text</code>, <code>requests</code>, <code>python-dotenv</code>, GitHub Actions</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install markdown html2text requests python-dotenv
+python markdown_medium_sync/main.py --input README.md
+</code></pre>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="email_alert_bot" data-search="14. email notification bot (for security alerts) email_alert_bot">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">email_alert_bot/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/email_alert_bot" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>14. Email Notification Bot (for Security Alerts)</h1>
+<p>A lightweight SOC alerting bot that plugs directly into <code>windows_log_analyzer.run_analysis()</code> and sends a consolidated security alert summary over SSL/TLS SMTP whenever <code>CRITICAL</code> or <code>WARNING</code> events are detected.</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Modular SOC architecture:</strong> reuses <code>windows_log_analyzer/main.py</code> directly instead of duplicating log parsing or detection rules.</li>
+<li><strong>Severity triage:</strong> separates <code>CRITICAL</code> and <code>WARNING</code> findings into a single consolidated email to prevent alert fatigue/spam.</li>
+<li><strong>Encrypted transport &amp; secret hygiene:</strong> connects via <code>smtplib.SMTP_SSL</code> with <code>ssl.create_default_context()</code> and loads <code>SENDER_EMAIL</code>, <code>APP_PASSWORD</code>, and <code>RECEIVER_EMAIL</code> from <code>.env</code>.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>smtplib</code>, <code>email.message</code>, <code>ssl</code>, <code>os</code>, <code>pathlib</code> (standard library)</li>
+<li><code>python-dotenv</code> + <code>windows_log_analyzer</code></li>
+</ul>
+<h2>Setup &amp; Run</h2>
+<ol>
+<li>Set <code>SENDER_EMAIL</code>, <code>APP_PASSWORD</code>, and <code>RECEIVER_EMAIL</code> in the root <code>.env</code> file (see <code>.env-example</code>).</li>
+<li>Run:</li>
+</ol>
+<pre><code class="language-bash">python email_alert_bot/main.py
+</code></pre>
+                </div>
+            </article>
+            
+            <article class="poc-card" id="poc_index" data-search="15. proof of concept index page poc_index">
+                <div class="poc-toolbar">
+                    <span class="folder-badge">poc_index/</span>
+                    <a class="github-btn" href="https://github.com/leandrotmst/security_projects/tree/main/poc_index" target="_blank" rel="noopener">
+                        View Source on GitHub &rarr;
+                    </a>
+                </div>
+                <div class="markdown-body">
+                    <h1>15. Proof of Concept Index Page</h1>
+<p>An automated Python static-site generator that scans every project folder in this repository, parses each <code>README.md</code> from Markdown to HTML, and builds a single searchable <strong>Proof of Concept Index Page</strong> (<code>poc_index/index.html</code>).</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Automatic PoC discovery (<code>discover_pocs</code>):</strong> scans repository subdirectories, ignores hidden folders (<code>.git</code>, <code>.venv</code>, <code>.github</code>), extracts project numbers and titles, and sorts PoCs in numerical order (<code>1</code>–<code>15</code>).</li>
+<li><strong>Markdown-to-HTML rendering:</strong> converts every project's <code>README.md</code> (including fenced code blocks and tables) via the <code>markdown</code> library.</li>
+<li><strong>Interactive single-page index (<code>index.html</code>):</strong> includes a sticky clickable Table of Contents sidebar, real-time JavaScript search/filter, and direct links to each project's source folder on GitHub.</li>
+</ul>
+<h2>Tech Stack</h2>
+<ul>
+<li><code>markdown</code>, <code>pathlib</code>, <code>re</code>, <code>html</code></li>
+<li>HTML5, CSS3, Vanilla JavaScript</li>
+</ul>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install markdown
+python poc_index/main.py
+</code></pre>
+<p>Then open <code>poc_index/index.html</code> in your browser.</p>
+                </div>
+            </article>
+            
+                </main>
+            </div>
+
+            <script>
+                const searchInput = document.getElementById("search");
+                const cards = document.querySelectorAll(".poc-card");
+                const tocLinks = document.querySelectorAll("#toc li");
+                const visibleCount = document.getElementById("visible-count");
+
+                searchInput.addEventListener("input", () => {
+                    const q = searchInput.value.trim().toLowerCase();
+                    let shown = 0;
+
+                    cards.forEach((card, idx) => {
+                        const text = (card.dataset.search + " " + card.textContent).toLowerCase();
+                        const match = !q || text.includes(q);
+                        card.classList.toggle("hidden", !match);
+                        tocLinks[idx].classList.toggle("hidden", !match);
+                        if (match) shown += 1;
+                    });
+
+                    visibleCount.textContent = shown;
+                });
+            </script>
+        </body>
+        </html>
+    
