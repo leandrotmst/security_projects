@@ -1,32 +1,18 @@
 # 13. Markdown to Medium / Dev.to Sync Pipeline
 
-Pipeline em Python que lê um `README.md`, faz uma verificação preventiva contra vazamento de credenciais (*secret scanning*), converte o conteúdo para HTML limpo (`markdown`), extrai texto puro e tempo de leitura (`html2text`) e opcionalmente publica como **rascunho (*draft*)** via API ou GitHub Actions.
+An automated documentation-to-blog pipeline that converts any GitHub `README.md` into clean HTML and metadata with built-in **secret scanning**, optional draft publishing via API, and a **GitHub Actions** workflow.
 
-## Instalação
+## Features
+- **Preventive Secret Scanning (`scan_for_secrets`):** blocks export/publishing if private keys, GitHub/AWS tokens, or hardcoded credentials are detected in the Markdown.
+- **Conversion (`markdown` + `html2text`):** generates styled `output/article.html` (ready for Medium's *Import a story*), rewrites relative links to absolute GitHub URLs, and computes word count, excerpt, and reading time in `output/article_meta.json`.
+- **Safe draft publishing:** optional `--publish devto` or `--publish medium` reads tokens strictly from `.env` / GitHub Secrets and always creates drafts (`published=False`).
+- **CI Automation:** includes `.github/workflows/sync_markdown.yml` with least-privilege `contents: read` permissions.
 
+## Tech Stack
+- `markdown`, `html2text`, `requests`, `python-dotenv`, GitHub Actions
+
+## How to Run
 ```bash
 pip install markdown html2text requests python-dotenv
-```
-
-## Como usar localmente
-
-Gerar apenas o HTML pronto para o **Import a story** do Medium (sem enviar nada para fora):
-```bash
 python markdown_medium_sync/main.py --input README.md
 ```
-
-Publicar como **rascunho** no Dev.to (requer `DEVTO_API_KEY` no `.env`):
-```bash
-python markdown_medium_sync/main.py --input README.md --publish devto
-```
-
-Publicar como **rascunho** no Medium (apenas se você já possuir um `MEDIUM_TOKEN` legado no `.env`):
-```bash
-python markdown_medium_sync/main.py --input README.md --publish medium
-```
-
-## Segurança de Dados
-- Nenhum token ou credencial fica no código — tudo é lido exclusivamente via variáveis de ambiente / `.env` (ignorado no `.gitignore`) ou **GitHub Actions Secrets**.
-- A pasta `output/` é ignorada no `.gitignore`.
-- Antes de exportar ou publicar, `scan_for_secrets()` bloqueia o pipeline se encontrar padrões de chaves privadas, tokens do GitHub/AWS ou senhas hardcoded no Markdown.
-- Publicações via API são sempre enviadas como **rascunho (`draft`)** para revisão humana.
