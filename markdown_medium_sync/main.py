@@ -15,7 +15,6 @@ BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parent
 DEFAULT_OUTPUT_DIR = BASE_DIR / "output"
 
-# Carrega variáveis do .env local (nunca faça commit do .env!)
 load_dotenv(ROOT_DIR / ".env")
 
 SECRET_PATTERNS = {
