@@ -89,3 +89,7 @@ Why it matters: Lightweight alerting mechanism for local events
 Tools: HTML + JS, or Python + Markdown to HTML generator
 Outcome: Clickable table of contents with all your PoCs
 Why it matters: Great for interviews or freelance clients
+
+![alt text](<Captura de Tela 2026-12-22 às 12.34.05.png>) 
+![alt text](<Captura de Tela 2026-12-22 às 12.34.31.png>) 
+![alt text](<Captura de Tela 2026-12-22 às 12.35.04.png>)
